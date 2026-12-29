@@ -1,0 +1,354 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OnCue • Show control</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffad48;--line:#2c2d32;--dim:#a3a4af;--panel:#18191e}
+body{background:#101115;color:#f6f6f7;margin:0;font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1280px,92%);margin:auto}
+header{background:#15161a;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.tools,button,.heading,.actions,h1,.sectionhead,.herohead,.identity,.foot,#clock,.controls,.labels,.tag,.lit,.cut{display:flex;align-items:center;gap:10px}
+.bar{height:74px;justify-content:space-between}
+.brand{font-size:24px;letter-spacing:-1px;font-weight:700}
+.brand b{display:block;background:linear-gradient(135deg,#ffcc72,#ff8c29);width:33px;height:34px;clip-path:polygon(0 37%,14% 37%,14% 66%,0 66%,0 37%,21% 37%,21% 15%,35% 15%,35% 85%,21% 85%,21% 37%,43% 37%,43% 0,57% 0,57% 100%,43% 100%,43% 37%,65% 37%,65% 23%,79% 23%,79% 77%,65% 77%,65% 37%,86% 37%,86% 37%,100% 37%,100% 63%,86% 63%,86% 37%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{justify-content:center;cursor:pointer;border:1px solid #38393f;background:#212227;padding:0 16px;height:41px;border-radius:10px;font-weight:600;transition:background .16s;white-space:nowrap}
+button:hover{background:#313239}
+button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid var(--gold)}
+svg{flex:none}
+nav{gap:5px}nav button,.plain{background:none;border:0;color:var(--dim)}
+nav button.active{background:#30261e;color:var(--gold)}
+.tools button,.plain,.actions button:empty{padding:0;width:37px;height:36px}
+.tools{gap:24px}#clock{font-size:15px;color:#d7d7dc;letter-spacing:.7px}
+.heading{justify-content:space-between;margin:34px 0 27px}
+.eyebrow,.columns,.lit{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:650;color:var(--dim)}
+.eyebrow span{color:#64646c;margin:0 6px}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(25px,2.45vw,36px);letter-spacing:-1.2px;margin-top:6px;line-height:1.18}
+h2{font-size:18px;letter-spacing:-.4px;font-weight:600}
+.primary{background:linear-gradient(180deg,#ffbc60,#ffa13a);color:#211506;border:1px solid #ffbd6a;box-shadow:inset 0 1px #ffffff32}
+.primary:hover{background:#ffc376}
+.layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(395px,1fr);align-items:start;gap:24px;margin-bottom:50px}
+section,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px #0001}
+.sectionhead{min-height:66px;padding:0 24px}
+.sectionhead small{border:1px solid #34353c;border-radius:7px;padding:3px 8px;font-size:12px}
+.push{margin-left:auto}
+.tag,.lit{border-radius:30px;padding:6px 11px;font-size:12px;color:#66dcac;background:#17302a;gap:7px;font-weight:600}
+i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.late,.lit{color:var(--gold);background:#402b18}
+.columns,.row{display:grid;grid-template-columns:15% 1fr 17% 22px;gap:6px;align-items:center;text-align:left;padding:0 24px}
+.columns{height:35px;font-size:10px;background:#141519;border-block:1px solid var(--line)}
+.row{width:100%;background:none;border:none;border-bottom:1px solid #292a30;border-radius:0;min-height:70px;height:auto;color:#bcbec8;font-weight:400;white-space:normal;padding-block:11px}
+.row>svg{justify-self:end;color:#74767f}
+.row.past>svg{color:#67bd9e}
+.row.past .identity,.row.past span{opacity:.63}
+.identity{min-width:0;gap:14px}
+strong{display:block;color:#f3f3f6;font-weight:600;font-size:15px}
+.identity>div,.up strong,.cut{overflow-wrap:anywhere;min-width:0}
+small{font-size:13px;color:var(--dim);display:block}
+.identity small{margin-top:3px}
+.tile{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:none}
+.t0{color:#a996ff;background:#302847}.t1{color:#86b8ff;background:#202f46}.t2{color:#65d6cd;background:#1a3839}.t3{color:#f2ae7c;background:#392a23}
+.current{background:linear-gradient(100deg,#392b1f,#27211e);box-shadow:inset 3px 0 var(--gold),inset 0 0 0 1px #744720;color:var(--gold)}
+.current strong,.current>svg,.script .sectionhead>svg,.up .eyebrow{color:var(--gold)}
+.current .tile{color:var(--gold);background:#533619}
+.foot{padding:20px 24px;color:var(--dim);font-size:13px}.foot b{color:white;margin-left:5px}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 0 51%,#4b2b15,transparent 45%),radial-gradient(ellipse at 100% 51%,#492713,transparent 45%),#1c1918;border-color:#463426;text-align:center;padding:20px 26px 25px}
+canvas{width:100%;height:53%;position:absolute;left:0;top:22%;z-index:-1;mask-image:linear-gradient(90deg,#000,transparent 37%,transparent 63%,#000)}
+.herohead{font-size:13px;color:#b4aba3}
+.lit{font-size:11px;padding:6px 10px}
+.lit i{box-shadow:0 0 9px #ff9d39}
+.hero h2{font-size:25px;letter-spacing:-.7px;margin:14px 0 4px}
+.owner{color:#c6bbb3;font-size:15px;overflow-wrap:anywhere}
+#timer{font:600 clamp(80px,7.6vw,108px)/1.1 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em;color:#ffb151;margin:12px 0 5px;text-shadow:0 2px 28px #ff881325}
+.hero .eyebrow{color:#ccb69f;letter-spacing:2.3px}
+.progress{height:5px;border-radius:6px;background:#44372c;margin-top:29px;overflow:hidden}
+#fill{height:100%;background:linear-gradient(90deg,#f58a27,#ffc063);border-radius:6px}
+.labels{justify-content:space-between;color:#c5bbae;font-size:12px;margin:9px 0 22px}
+.controls button{height:48px;flex:1;font-size:15px}
+.controls button:first-child{background:#302b28;border-color:#51453c}.controls button:first-child:hover{background:#463931}
+.script{margin-top:20px}.script p{padding:0 24px 23px;line-height:1.65;color:#d7d7db;white-space:pre-wrap}
+.script>h2,.script>button.primary{margin:24px}
+.up{border:0;border-top:1px solid var(--line);border-radius:0;width:100%;padding:16px 24px;background:#1d1e23;height:auto;text-align:left}
+.up strong{white-space:normal;font-size:14px}
+.stage{display:block}.stage .right{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.stage .script{margin:0}.stage #timer{font-size:clamp(88px,10vw,160px)}
+dialog{width:min(460px,95%);padding:24px;max-height:92dvh;overflow:auto;color:white}
+dialog::backdrop{background:#050507ae;backdrop-filter:blur(5px)}
+dialog .sectionhead{min-height:36px;padding:0;margin-bottom:18px}
+form label{display:block;margin:13px 0;color:#ddd}
+input:not([hidden]),textarea,select{display:block;width:100%;margin-top:6px;background:#101115;border:1px solid #414247;border-radius:8px;padding:11px;resize:vertical}
+form p,.report p{line-height:1.6;color:#babac1;margin:14px 0}
+.pair,.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.submit,.menu button,#record,#plan+button{width:100%;margin-top:14px}.menu button{justify-content:flex-start}
+.danger{color:#ff937c}.cut{padding:12px 0;border-bottom:1px solid #383838;justify-content:space-between}.cut b{color:var(--gold);white-space:nowrap}
+.cards{grid-template-columns:repeat(4,1fr)}.cards section,.report{padding:22px}.cards h2{font-size:24px;margin-top:8px}
+.report{margin:20px 0}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--dim)}
+main{padding-bottom:36px}
+@media(max-width:1000px){.wrap{width:95%}.row,.columns{padding-inline:12px;grid-template-columns:13% 1fr 17% 18px}.layout{gap:14px;grid-template-columns:1.25fr 1fr}.identity{gap:8px}.hero{padding-inline:16px}.sectionhead,.foot{padding-inline:15px}.stage .right{display:block}.stage .script{margin-top:16px}}
+@media(max-width:820px){.layout{display:flex;flex-direction:column}.right,.list{width:100%}.right{order:-1}.wrap{width:92%}.bar{flex-wrap:wrap;height:auto;padding:14px 0 9px}nav{order:3;width:100%}nav button{flex:1;padding:0 4px;font-size:13px;gap:6px}.heading{align-items:flex-start;flex-direction:column;margin:22px 0 16px;gap:15px}.actions{width:100%}.actions button{flex:auto;padding:0 9px}.cards{grid-template-columns:1fr 1fr}.tools{gap:12px}.up,.script p{padding-inline:16px}.row,.foot{font-size:12px}.foot{flex-wrap:wrap;gap:3px}.identity strong{font-size:14px}.tile{width:29px;height:31px}.hero h2{margin-top:6px}.hero{padding-block:15px}.script{margin-top:14px}.sectionhead{min-height:57px}.herohead{font-size:12px}.controls button{padding-inline:6px}.cards section{padding:13px}.cards h2{font-size:18px}}
+@media(max-width:450px){.tile{display:none}.row,.columns{grid-template-columns:16% 1fr 19% 17px}.sectionhead{gap:7px}.sectionhead h2{font-size:16px}.up{gap:7px}.up .eyebrow{letter-spacing:1px}nav button{font-size:12px}nav button svg{width:14px}.foot{font-size:11px}.tag{padding:5px 7px}.stage .sectionhead>svg{display:none}}
+</style></head><body><div id="app"></div><dialog id="modal"></dialog><script>
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const icons={"ListMusic":"<path d=\"M16 5H3\"/><path d=\"M11 12H3\"/><path d=\"M11 19H3\"/><path d=\"M21 16V5\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Mic":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","Video":"<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","SkipForward":"<path d=\"M21 4v16\"/><path d=\"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","Minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","ScrollText":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","AudioLines":"<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>"}
+;
+function cue(title,owner,min,kind,script,floor=min){
+ return {title,owner,base:min*60,len:min*60,floor:floor*60,kind,script,gap:0,actual:null}
+}
+function example(){
+ const rows=[
+ cue('Doors open & registration','Front of house',15,3,'Open the doors. Direct guests to the registration desks and make sure the centre aisle stays clear.',5),
+ cue('Opening film','AV team',5,1,'House lights down. Roll the opening film. Hold the final frame.'),
+ cue('Welcome address','Yehan Namarathna',10,0,'Good morning, everyone, and welcome to Signal Summit 2026. Take a moment to look around. Somewhere in this room is a person who sees your biggest challenge from a completely different angle.',5),
+ cue('Opening keynote','Dr. Maya Silva',20,0,'What happens when the tools we build start making decisions for us?\n\nTo open that conversation, please join me in welcoming Dr. Maya Silva to the stage.','20'),
+ cue('The future of AI','Panel discussion',30,2,'Invite our panellists to take their seats. Start with one question. Where would you draw the line between advice and a decision?',20),
+ cue('Coffee break','Guest services',20,3,'Coffee is served in the foyer. Please keep your badges with you. We will see you back here shortly.',8),
+ cue('Product showcase','Arjun Perera',15,1,'Switch to the demo laptop. Invite Arjun on stage and confirm the confidence monitor is live.',10),
+ cue('Audience Q&A','Yehan Namarathna',15,2,'Please raise your hand and wait for a microphone. Let us start with the front row.',5),
+ cue('Closing remarks','Yehan Namarathna',5,0,'Thank you for bringing your questions, your curiosity and your time. Have a safe journey home.',3)]
+ rows.slice(0,3).forEach(r=>r.actual=r.len)
+ return {name:'Signal Summit 2026',start:9*3600,rows,i:3,elapsed:437,since:Date.now(),demo:true}
+}
+function elapsed(s,now=Date.now()){return s.elapsed+(s.since?Math.max(0,Math.floor((now-s.since)/1000)):0)}
+function schedule(s,extra=0,now=Date.now()){
+ let planned=s.start,end=s.start
+ const slots=s.rows.map((r,j)=>{
+  planned+=r.base
+  end+=r.gap+(j===s.i?extra:0)
+  const start=end
+  end+=r.actual??(j===s.i?Math.max(r.len,elapsed(s,now)):r.len)
+  return start
+ })
+ return {slots,end,planned,diff:end-planned}
+}
+// Preserve protected cues and favour cuts to breaks, then discussion, then other cues.
+function recover(s,extra=0){
+ let left=Math.max(0,schedule(s,extra).diff)
+ const cuts=[]
+ for(const k of [3,2,1,0])s.rows.forEach((r,j)=>{
+  if(j>s.i&&r.kind===k&&left>0){
+   const cut=Math.min(left,r.len-r.floor)
+   if(cut>0){cuts.push({j,cut});left-=cut}
+  }
+ })
+ return {cuts,left}
+}
+if(typeof module!=='undefined')module.exports={cue,example,elapsed,schedule,recover}
+
+;
+const $=id=>document.getElementById(id), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
+const icon=(k,z=17)=>'<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'
+const btn=(cmd,k,label='',cls='',tip=label)=>'<button type="button" data-do="'+cmd+'" class="'+cls+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'+(k?icon(k):'')+label+'</button>'
+const pad=n=>String(n).padStart(2,'0'),dur=n=>(n<0?'−':'')+pad(Math.floor(Math.abs(n)/60))+':'+pad(Math.abs(n)%60)
+const time=n=>pad(Math.floor(n/3600)%24)+':'+pad(Math.floor(n/60)%60)+(n>=86400?' +'+Math.floor(n/86400):'')
+const mins=n=>n%60?dur(n):n/60+' min'
+const status=d=>d===0?'On time':mins(Math.abs(d))+(d>0?' late':' early')
+const names=['Speech','Media','Discussion','Break'],types=['Mic','Video','Users','Coffee']
+let s=example(),view=0,undo=null,saved=true,zoom=1
+const key='oncue.v1',modal=$('modal')
+try{const prior=JSON.parse(localStorage.getItem(key));if(prior)s=prior}catch{saved=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));saved=true}catch{saved=false}}
+function commit(fn){undo=structuredClone(s);fn();save();modal.close();render()}
+function tag(d){return '<span class="tag '+(d>0?'late':'')+'"><i></i>'+status(d)+'</span>'}
+function render(){
+ const a=s.rows,r=a[s.i],next=a[s.i+1],p=schedule(s),done=!r
+ $('app').innerHTML=`<header><div class="wrap bar">
+ <div class="brand"><b></b>OnCue</div>
+ <nav>${['Rundown','Presenter','Analytics'].map((t,j)=>btn('view'+j,['ListMusic','Monitor','ChartNoAxesColumn'][j],t,j===view?'active':'')).join('')}</nav>
+ <div class="tools"><span id="clock"></span>${btn('menu','Ellipsis','','','Event options')}</div></div></header>
+ <main class="wrap">${saved?'':'<p>Browser storage unavailable. Export a backup before closing.</p>'}
+ <div class="heading"><div><div class="eyebrow">${s.demo?'Sample event':'Event'} <span> / </span> ${done?'Complete':s.since?'In progress':s.elapsed||s.i?'Paused':'Ready'}</div>
+ <h1>${esc(s.name)} ${btn('settings','Pencil','','plain','Edit event')}</h1></div>
+ <div class="actions">${undo?btn('undo','Undo2','','','Undo last change'):''}${done?btn('reset','RotateCcw','Restart'):btn('delay','Timer','Simulate delay')}${btn('add','Plus','Add cue','primary')}</div></div>
+ ${view===2?analytics():`<div class="layout ${view?'stage':''}">
+ ${view?'':`<section class="list"><div class="sectionhead"><h2>Run of show</h2><small>${a.length} cues</small><span class="push" id="status"></span></div>
+ <div class="columns"><span>Start</span><span>Cue</span><span>Duration</span></div>
+ ${a.map((v,j)=>`<button class="row ${j<s.i?'past':j===s.i?'current':''}" data-do="edit${j}" title="Edit ${esc(v.title)}">
+ <span id="slot${j}">${time(p.slots[j])}</span><div class="identity"><div class="tile t${v.kind}">${icon(types[v.kind],19)}</div><div><strong>${esc(v.title)}</strong><small>${esc(v.owner)}</small></div></div>
+ <span>${mins(v.len)}</span>${j<s.i?icon('Check'):j===s.i?icon('AudioLines',20):icon('ChevronRight',15)}</button>`).join('')}
+ <div class="foot">Scheduled end <b>${time(p.planned)}</b><span class="push">Projected end <b id="end"></b></span></div></section>`}
+ <div class="right">${r?`<section class="hero"><canvas id="wave"></canvas><div class="herohead"><label class="lit"><i></i>${s.since?'Live':s.elapsed||s.i?'Paused':'Ready'}</label> Cue ${pad(s.i+1)} of ${pad(a.length)} ${btn(view?'full':'view1','Maximize','','plain push',view?'Toggle fullscreen':'Open presenter')}</div>
+ <h2>${esc(r.title)}</h2><div class="owner">${esc(r.owner)}</div>
+ <div id="timer"></div><div id="remaining" class="eyebrow"></div>
+ <div class="progress"><div id="fill"></div></div>
+ <div class="labels"><span id="used"></span><span>${dur(r.len)}</span></div>
+ <div class="controls">${btn('toggle',s.since?'Pause':'Play',s.since?'Pause':s.elapsed||s.i?'Resume':'Start')}${btn('next',next?'SkipForward':'Flag',next?'Next cue':'Finish','primary')}</div></section>
+ <section class="script"><div class="sectionhead">${icon('ScrollText',20)}<h2>Presenter notes</h2>${view?btn('smaller','','A−','plain push','Smaller text')+btn('bigger','','A+','plain','Larger text'):''}${btn('edit'+s.i,'SquarePen','','plain '+(view?'':'push'),'Edit notes')}</div><p style="font-size:${view?zoom*25:16}px">${esc(r.script||'Add presenter notes for this cue.')}</p>
+ ${next?`<button class="up" data-do="edit${s.i+1}"><span class="eyebrow">Up next</span><strong>${esc(next.title)}</strong><small class="push">${mins(next.len)}</small>${icon('ChevronRight')}</button>`:''}</section>`:`<section class="script"><h2>Event complete</h2><p>${status(p.diff)} · Finished at ${time(p.end)}</p>${btn('view2','Activity','View analytics','primary')}</section>`}</div></div>`}
+ </main>`
+ tick();wave()
+}
+function tick(){
+ $('clock').innerHTML=icon('Clock3',16)+new Date().toLocaleTimeString('en-GB')
+ const p=schedule(s)
+ if($('status')){
+ $('status').innerHTML=tag(p.diff);$('end').textContent=time(p.end)
+ p.slots.forEach((n,j)=>$('slot'+j).textContent=time(n))
+ }
+ if($('timer')){
+ const t=elapsed(s),r=s.rows[s.i],left=r.len-t
+ $('timer').textContent=dur(Math.abs(left));$('timer').style.color=left<0?'#ff785d':''
+ $('remaining').textContent=left<0?'Overtime':'Remaining'
+ $('used').textContent=dur(t);$('fill').style.width=Math.min(100,t/r.len*100)+'%'
+ }
+ if($('stats'))$('stats').innerHTML=stats()
+}
+function wave(){
+ const c=$('wave');if(!c)return
+ const ctx=c.getContext('2d'),w=c.width=1300,h=c.height=480
+ ctx.globalCompositeOperation='lighter'
+ for(let j=0;j<66;j++){
+ ctx.beginPath()
+ for(let x=0;x<=w;x+=4){
+ let t=x/w,f=j/65,y=245+Math.sin(7*t+f*2.4)*88+Math.sin(12*t+f*3)*44+Math.cos(t*6+f)*f*85+f*53
+ ctx.lineTo(x,y)
+ }
+ ctx.strokeStyle='rgba(255,'+(85+j)+',24,'+(.08+.28*Math.pow(Math.sin(j*.12),8))+')';ctx.lineWidth=1.45;ctx.stroke()
+ }
+}
+function stats(){
+ const p=schedule(s)
+ return '<div class="cards">'+[['Scheduled end',time(p.planned)],[s.i===s.rows.length?'Actual finish':'Projected finish',time(p.end)],['Schedule',status(p.diff)],['Time recovered',mins(s.rows.reduce((n,r)=>n+r.base-r.len,0))]].map(([a,b])=>'<section><small>'+a+'</small><h2>'+b+'</h2></section>').join('')+'</div><section class="report"><h2>Cue timings</h2><p>Actual times exclude delays. Variance compares each cue with its adjusted duration.</p><div class="table"><table><thead><tr>'+['Cue','Original','Adjusted','Delay','Actual','Variance'].map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map((r,j)=>{
+ const t=r.actual??(s.i===j?elapsed(s):null)
+ return '<tr><td>'+esc(r.title)+(j===s.i?' • Current':'')+'</td><td>'+dur(r.base)+'</td><td>'+dur(r.len)+'</td><td>'+dur(r.gap)+'</td><td>'+(t===null?'':dur(t))+'</td><td>'+(t===null?'':status(t-r.len))+'</td></tr>'
+ }).join('')+'</tbody></table></div></section>'
+}
+function analytics(){return '<div id="stats">'+stats()+'</div>'+btn('csv','Download','Export CSV')}
+
+
+
+
+;
+function dialog(title,html,submit,fn){
+ modal.innerHTML='<form id="form"><div class="sectionhead"><h2>'+title+'</h2>'+btn('close','X','','plain push','Close')+'</div>'+html+(submit?'<button class="primary submit">'+submit+'</button>':'')+'</form>'
+ $('form').onsubmit=e=>{e.preventDefault();if(fn)fn(Object.fromEntries(new FormData(e.target)))}
+ modal.showModal()
+}
+function field(label,name,v,type='text',attrs='required maxlength="90"'){
+ return '<label>'+label+'<input name="'+name+'" id="'+name+'" type="'+type+'" value="'+esc(v)+'" '+attrs+'></label>'
+}
+function edit(j){
+ const r=s.rows[j]||cue('','',5,0,'',2),past=j<s.i,add=j===s.rows.length
+ dialog(add?'Add cue':'Edit cue',field('Cue title','title',r.title)+field('Speaker or team','owner',r.owner,'text','maxlength="80"')+
+ '<label>Category<select name="kind">'+names.map((n,k)=>'<option value="'+k+'" '+(r.kind===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ (past?'<p>Completed cue timing is locked.</p>':'<div class="pair">'+field('Duration (min)','length',r.len/60,'number','required min="0.016666" max="720" step="any"')+field('Minimum (min)','floor',r.floor/60,'number','required min="0.016666" max="720" step="any"')+'</div><p>Set both times equal to protect this cue from automatic cuts.</p>')+
+ '<label>Presenter notes<textarea name="script" rows="5">'+esc(r.script)+'</textarea></label><div class="actions">'+
+ (!add&&j>s.i?btn('up'+j,'ArrowUp','','','Move earlier'):'')+(!add&&j>=s.i&&j<s.rows.length-1?btn('down'+j,'ArrowDown','','','Move later'):'')+
+ (!add&&!past&&s.rows.length>1?btn('delete'+j,'Trash2','Remove','danger'):'')+'</div>',add?'Add cue':'Save changes',d=>{
+ if(!d.title.trim())return $('title').focus()
+ const len=past?r.len:Math.round(d.length*60),floor=past?r.floor:Math.round(d.floor*60)
+ if(floor>len)return alert('Minimum exceeds duration.')
+ commit(()=>{s.rows[j]={...r,title:d.title.trim(),owner:d.owner,kind:+d.kind,script:d.script,len,floor,base:len===r.len?r.base:len}
+ if(add&&s.i===j){s.elapsed=0;s.since=null}})
+ })
+}
+function delay(){
+ dialog('Simulate delay',field('Additional delay (minutes)','extra',schedule(s).diff>0?0:17,'number','required min="0" max="1440"')+'<div id="plan"></div>'+btn('record','Clock3','Record without cuts'),'Apply recovery',()=>applyDelay(true))
+ $('extra').oninput=preview;preview()
+}
+function preview(){
+ const n=+$('extra').value*60,p=schedule(s,n),a=recover(s,n)
+ $('plan').innerHTML='<p>Delay before the current cue moves the projected finish to <b>'+time(p.end)+'</b> ('+status(p.diff)+').</p><h3>Suggested cuts</h3>'+a.cuts.map(({j,cut})=>'<div class="cut">'+esc(s.rows[j].title)+'<b>'+mins(s.rows[j].len)+' → '+mins(s.rows[j].len-cut)+'</b></div>').join('')+
+ (!a.cuts.length?'<p>No eligible cuts needed or available.</p>':'')+'<p>After recovery <b>'+time(p.end-Math.max(0,p.diff)+a.left)+'</b> · '+status(Math.min(0,p.diff)+a.left)+'</p><small>Only upcoming cues can be shortened. Breaks go first. The live clock keeps running.</small>'
+}
+function applyDelay(cut){
+ if(!$('form').reportValidity())return
+ commit(()=>{s.rows[s.i].gap+=+$('extra').value*60
+ if(cut)recover(s).cuts.forEach(({j,cut})=>s.rows[j].len-=cut)})
+}
+function exportFile(name,content){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+function importFile(file){
+ if(!file)return
+ file.text().then(raw=>{
+ const v=JSON.parse(raw),num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e10,str=x=>typeof x==='string'
+ if(!(str(v.name)&&num(v.start)&&v.start<86400&&num(v.elapsed)&&num(v.i)&&Array.isArray(v.rows)&&v.rows.length&&v.rows.length>=v.i&&v.rows.every((r,j)=>[r.title,r.owner,r.script].every(str)&&[r.len,r.base,r.floor,r.gap,r.kind].every(num)&&r.kind<4&&r.base>=r.len&&r.len>=r.floor&&r.floor>0&&(j<v.i?num(r.actual):r.actual===null))))throw Error()
+ commit(()=>{s=v;s.since=null;view=0})
+ }).catch(()=>alert('Select a valid OnCue event backup.'))
+}
+function action(cmd){
+ const j=Number(cmd.match(/\d+$/)?.[0]),r=s.rows[s.i]
+ if(cmd.startsWith('view')){view=j;render();window.scrollTo(0,0);return}
+ if(cmd.startsWith('edit'))return edit(j)
+ if(cmd.startsWith('delete'))return commit(()=>{const gap=s.rows[j].gap;s.rows.splice(j,1);if(s.rows[j])s.rows[j].gap+=gap;if(j===s.i){s.elapsed=0;s.since=null}})
+ if(/^up\d|^down\d/.test(cmd)){
+ const k=j+(cmd.startsWith('up')?-1:1)
+ if(Math.min(j,k)===s.i&&(s.since||elapsed(s)||r.gap))return alert('Pause and restart the event before moving a cue that has already started.')
+ return commit(()=>{[s.rows[k],s.rows[j]]=[s.rows[j],s.rows[k]]})
+ }
+ switch(cmd){
+ case 'close':modal.close();break
+ case 'add':edit(s.rows.length);break
+ case 'delay':delay();break
+ case 'record':applyDelay(false);break
+ case 'undo':if(undo){s=undo;undo=null;save();render()}break
+ case 'toggle':if(r){s.elapsed=elapsed(s);s.since=s.since?null:Date.now();save();render()}break
+ case 'next':if(r)commit(()=>{r.actual=elapsed(s);s.i++;s.elapsed=0;s.since=s.rows[s.i]?Date.now():null;if(!s.since)view=2});break
+ case 'full':if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.();break
+ case 'smaller':case 'bigger':zoom=Math.min(2.4,Math.max(.7,zoom+(cmd==='bigger'?.15:-.15)));render();break
+ case 'menu':dialog('Event options','<div class="menu">'+btn('new','FilePlus2','New event')+btn('settings','Settings','Edit event')+btn('reset','RotateCcw','Restart from first cue')+btn('demo','AudioLines','Load sample event')+btn('export','Download','Export event backup')+btn('import','Upload','Import backup')+'<input hidden id="file" type="file" accept=".json"></div><p>Saved in this browser. Export before replacing an event. Imported events open paused.</p><small>Space toggles the timer. Press N for the next cue.</small>');$('file').onchange=e=>importFile(e.target.files[0]);break
+ case 'import':$('file').click();break
+ case 'export':exportFile('OnCue.json',JSON.stringify({...s,elapsed:elapsed(s),since:null},null,2));break
+ case 'csv':exportFile('OnCue.csv','Cue,Original seconds,Adjusted seconds,Delay seconds,Actual seconds,Variance seconds\r\n'+s.rows.map((v,i)=>{
+ const t=v.actual??(i===s.i?elapsed(s):null)
+ return ['"'+(/^[=+@\-\s]/.test(v.title)?"'":'')+v.title.replaceAll('"','""')+'"',v.base,v.len,v.gap,t,t===null?'':t-v.len].join(',')
+ }).join('\r\n'));break
+ case 'settings':case 'new':{
+ const fresh=cmd==='new'
+ dialog(fresh?'New event':'Edit event',field('Event name','title',fresh?'':s.name)+field('Scheduled start','start',fresh?'09:00':time(s.start),'time','required')+'<p>Times follow the event clock. Pausing freezes the show. Record any real delay separately.</p>',fresh?'Replace current event':'Save changes',d=>{
+ if(!d.title.trim())return
+ commit(()=>{if(fresh){view=0;s={rows:[cue('Welcome address','Host',5,0,'',3)],i:0,elapsed:0,since:null}}
+ s.name=d.title.trim();s.demo=false;s.start=d.start.split(':').reduce((n,x)=>60*n+Number(x),0)*60})
+ });break}
+ case 'demo':case 'reset':dialog(cmd==='demo'?'Load sample event?':'Restart event?','<p>'+(cmd==='demo'?'Replace your current event with Signal Summit 2026.':'Clear actual timings, delays and cuts. Keep your cue list and notes.')+'</p>','Continue',()=>commit(()=>{view=0;if(cmd==='demo')s=example();else{s.i=0;s.elapsed=0;s.since=null;s.rows.forEach(v=>{v.actual=null;v.len=v.base;v.gap=0})}}));break
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)action(b.dataset.do)})
+document.addEventListener('keydown',e=>{if(modal.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();action('toggle')}
+ if(e.key.toLowerCase()==='n')action('next')
+})
+save();render();setInterval(()=>{tick();if($('extra')&&modal.open)preview()},500)
+
+
+
+</script></body></html>
